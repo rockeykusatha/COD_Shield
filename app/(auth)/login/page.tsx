@@ -9,12 +9,12 @@ export default function LoginPage() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("Sign-in is not connected yet. Please contact your administrator.");
+    setMessage("No credential found. Sign-in first.");
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8 text-slate-900 sm:px-6 lg:px-8">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-300/50 lg:min-h-[640px] lg:grid-cols-2">
+    <main className="flex h-dvh items-center justify-center overflow-hidden bg-slate-100 px-4 py-3 text-slate-900 sm:px-6 lg:px-8">
+      <div className="grid h-full max-h-[720px] w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-300/50 lg:grid-cols-2">
         <section className="relative flex min-h-32 items-center overflow-hidden bg-slate-950 p-6 text-white lg:min-h-0 lg:flex-col lg:items-stretch lg:justify-between lg:p-12">
           <svg
             aria-hidden="true"
@@ -84,25 +84,25 @@ export default function LoginPage() {
               A safer place to get things done.
             </h1>
             <p className="mt-5 text-base leading-7 text-slate-300">
-              Sign in to access your workspace and continue where you left off.
+              Sign in to access your business and continue where you left off.
             </p>
           </div>
 
           <p className="relative z-10 hidden text-sm text-slate-400 lg:block">
-            Secure access for your team.
+            Secure access for your business.
           </p>
         </section>
 
-        <section className="flex items-center justify-center px-6 py-12 sm:px-12 lg:px-14">
-          <div className="w-full max-w-sm">
+        <section className="flex justify-center overflow-y-auto px-6 py-5 sm:px-12 lg:px-14">
+          <div className="my-auto w-full max-w-sm">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight">Welcome back</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-1 text-sm leading-5 text-slate-500">
                 Enter your details to sign in to your account.
               </p>
             </div>
 
-            <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+            <form className="mt-5 space-y-3" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="email"
@@ -112,7 +112,7 @@ export default function LoginPage() {
                 </label>
                 <input
                   autoComplete="email"
-                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                  className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                   id="email"
                   name="email"
                   placeholder="yourname@.com"
@@ -142,7 +142,7 @@ export default function LoginPage() {
                 <div className="relative">
                   <input
                     autoComplete="current-password"
-                    className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 pr-16 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     id="password"
                     name="password"
                     placeholder="Enter your password"
@@ -170,7 +170,7 @@ export default function LoginPage() {
               </label>
 
               <button
-                className="flex w-full justify-center rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                className="flex w-full justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
                 type="submit"
               >
                 Sign in
@@ -179,7 +179,7 @@ export default function LoginPage() {
               {message && (
                 <p
                   aria-live="polite"
-                  className="rounded-lg bg-blue-50 px-4 py-3 text-sm text-blue-800"
+                  className="rounded-lg px-4 py-3 text-sm text-red-800"
                   role="status"
                 >
                   {message}
@@ -187,7 +187,7 @@ export default function LoginPage() {
               )}
             </form>
 
-            <div className="my-7 flex items-center gap-4">
+            <div className="my-4 flex items-center gap-4">
               <div className="h-px flex-1 bg-slate-200" />
               <span className="text-xs font-medium uppercase tracking-wide text-slate-400">
                 Or continue with
@@ -196,7 +196,7 @@ export default function LoginPage() {
             </div>
 
             <button
-              className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               onClick={() => setMessage("Google sign-in is not configured yet.")}
               type="button"
             >
@@ -221,17 +221,17 @@ export default function LoginPage() {
               Continue with Google
             </button>
 
-            <p className="mt-7 text-center text-sm text-slate-600">
+            <p className="mt-4 text-center text-sm text-slate-600">
               Don&apos;t have an account?
             </p>
             <Link
-              className="mt-3 flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="mt-2 flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
               href="/signup"
             >
               Create an account
             </Link>
 
-            <p className="mt-8 text-center text-xs leading-5 text-slate-500">
+            <p className="mt-4 text-center text-xs leading-4 text-slate-500">
               By signing in, you agree to your organization&apos;s security policies.
             </p>
           </div>

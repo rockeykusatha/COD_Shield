@@ -32,7 +32,7 @@ export default function SignupPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-8 text-slate-900 sm:px-6 lg:px-8">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-300/50 lg:min-h-[680px] lg:grid-cols-2">
-        <section className="relative hidden overflow-hidden bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <section className="relative hidden overflow-hidden bg-slate-950 p-12 text-white lg:flex lg:flex-col lg:justify-between lg:order-2">
           <div
             aria-hidden="true"
             className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"
@@ -81,11 +81,11 @@ export default function SignupPage() {
           </div>
 
           <p className="relative text-sm text-slate-400">
-            Secure access for your team.
+            Secure access for your business.
           </p>
         </section>
 
-        <section className="flex items-center justify-center px-6 py-10 sm:px-12 lg:px-14">
+        <section className="flex items-center justify-center px-6 py-10 sm:px-12 lg:px-14 lg:order-1">
           <div className="w-full max-w-sm">
             <div className="mb-8 lg:hidden">
               <div className="flex items-center gap-3">
@@ -155,7 +155,7 @@ export default function SignupPage() {
                   className="block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                   id="signup-email"
                   name="email"
-                  placeholder="youname@.com"
+                  placeholder="yourname@.com"
                   required
                   type="email"
                 />
@@ -255,7 +255,7 @@ export default function SignupPage() {
               Already have an account?{" "}
               <Link
                 className="font-semibold text-blue-700 hover:text-blue-800"
-                href="/"
+                href="/login"
               >
                 Sign in
               </Link>
